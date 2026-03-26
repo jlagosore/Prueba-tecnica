@@ -1,0 +1,63 @@
+<div class="mt-4">
+  
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">{{ usuarioEditandoId ? 'Editar Usuario' : 'Crear Nuevo Usuario' }}</h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3 align-items-center">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Nombre completo" [(ngModel)]="nuevoUsuarioNombre">
+        </div>
+        
+        <div class="col-md-3">
+          <input type="email" class="form-control" placeholder="Correo electrónico" [(ngModel)]="nuevoUsuarioEmail">
+        </div>
+        
+        <div class="col-md-3">
+          <select class="form-select" [(ngModel)]="nuevoUsuarioRolId">
+            <option value="" disabled selected>Selecciona un Rol...</option>
+            <option *ngFor="let rol of roles" [value]="rol.id">{{ rol.nombre }}</option>
+          </select>
+        </div>
+        
+        <div class="col-md-3 d-flex">
+          <button class="btn flex-grow-1" [ngClass]="usuarioEditandoId ? 'btn-warning' : 'btn-success'" (click)="guardarUsuario()">
+            {{ usuarioEditandoId ? 'Actualizar' : 'Guardar' }}
+          </button>
+          <button *ngIf="usuarioEditandoId" class="btn btn-secondary ms-2" (click)="resetFormulario()">X</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Lista de Usuarios</h3>
+  <table class="table table-striped table-hover border" *ngIf="!cargando && usuarios.length > 0">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Email</th> <th>Rol Asignado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let usuario of usuarios">
+        <td>{{ usuario.id }}</td>
+        <td>{{ usuario.nombre }}</td>
+        <td>{{ usuario.email }}</td> <td>{{ obtenerNombreRol(usuario.rolId) }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editarUsuario(usuario)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminarUsuario(usuario.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="cargando" class="alert alert-info text-center">
+    Cargando usuarios...
+  </div>
+  <div *ngIf="!cargando && usuarios.length === 0" class="alert alert-warning text-center">
+    No hay usuarios registrados.
+  </div>
+</div>

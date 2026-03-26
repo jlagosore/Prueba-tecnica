@@ -1,0 +1,40 @@
+<div class="mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Gestión de Roles</h3>
+    <div class="d-flex">
+      <input type="text" class="form-control me-2" placeholder="Nombre del rol" [(ngModel)]="nuevoRolNombre">
+      <button class="btn" [ngClass]="rolEditandoId ? 'btn-warning' : 'btn-success'" (click)="guardarRol()">
+        {{ rolEditandoId ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button *ngIf="rolEditandoId" class="btn btn-secondary ms-2" (click)="resetFormulario()">Cancelar</button>
+    </div>
+  </div>
+
+  <table class="table table-striped table-hover border" *ngIf="!cargando && roles.length > 0">
+    <thead class="table-dark">
+      <tr>
+        <th>ID</th>
+        <th>Nombre del Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rol of roles">
+        <td>{{ rol.id }}</td>
+        <td>{{ rol.nombre }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editarRol(rol)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminarRol(rol.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="cargando" class="alert alert-info text-center">
+    Cargando roles desde la base de datos...
+  </div>
+
+  <div *ngIf="!cargando && roles.length === 0" class="alert alert-warning text-center">
+    No hay roles registrados. ¡Crea uno nuevo arriba!
+  </div>
+</div>
